@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a secure password-reset request, PKCE callback, and session-gated password update flow.
+- Bound recovery links to the stable production Vercel domain instead of localhost.
+
 ### Phase 1B
 
 - Added manual institution and account creation with masked account identifiers and opening balance snapshots.
