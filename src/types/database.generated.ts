@@ -597,7 +597,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      import_csv_transactions: {
+        Args: {
+          p_account_id: string
+          p_file_checksum: string
+          p_rows: Json
+          p_source_filename: string
+        }
+        Returns: Json
+      }
+      rollback_csv_import: {
+        Args: { p_batch_id: string; p_reason?: string }
+        Returns: number
+      }
     }
     Enums: {
       account_kind:
@@ -779,4 +791,3 @@ export const Constants = {
     },
   },
 } as const
-

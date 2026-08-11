@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
 
-const nav = ["Overview", "Accounts", "Transactions", "Investments", "Debt", "Cash Flow", "Spending", "Income", "Recurring", "Assets", "Goals", "Insights", "Reports", "Documents", "Settings"];
+const nav = [
+  ["Overview", "/dashboard"], ["Accounts", "/dashboard/accounts"], ["Transactions", "/dashboard/transactions"], ["CSV Imports", "/dashboard/imports"],
+  ["Investments", "#"], ["Debt", "#"], ["Cash Flow", "#"], ["Spending", "#"], ["Income", "#"], ["Recurring", "#"], ["Assets", "#"], ["Goals", "#"], ["Insights", "#"], ["Reports", "#"], ["Documents", "#"], ["Settings", "#"],
+];
 
 export default async function DashboardLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const supabase = await createClient();
@@ -18,8 +21,9 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
           <span><strong className="block text-sm">Financial Intelligence</strong><small className="text-emerald-200">Private workspace</small></span>
         </Link>
         <nav aria-label="Primary" className="mt-10 hidden space-y-1 lg:block">
-          {nav.map((item, index) => (
-            <span className={`block rounded-lg px-3 py-2 text-sm ${index === 0 ? "bg-white/12 font-semibold text-white" : "text-emerald-100/70"}`} key={item}>{item}</span>
+          {nav.map(([item, href], index) => (
+            href === "#" ? <span className="block rounded-lg px-3 py-2 text-sm text-emerald-100/40" key={item}>{item}</span> :
+            <Link className={`block rounded-lg px-3 py-2 text-sm ${index === 0 ? "bg-white/12 font-semibold text-white" : "text-emerald-100 hover:bg-white/8 hover:text-white"}`} href={href} key={item}>{item}</Link>
           ))}
         </nav>
         <form action={signOut} className="mt-8 hidden lg:block"><button className="text-sm text-emerald-100 hover:text-white" type="submit">Sign out</button></form>

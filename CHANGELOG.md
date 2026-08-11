@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Phase 1B
+
+- Added manual institution and account creation with masked account identifiers and opening balance snapshots.
+- Added transaction CSV parsing, column mapping, sign normalization, validation, preview, deterministic fingerprints, duplicate detection, import history, and atomic rollback.
+- Added account, import, and transaction screens plus live overview balance summaries.
+- Added transaction-safe database RPCs with explicit authentication and ownership checks.
+
 ### Phase 1A
 
 - Added the proposed core financial schema, ownership rules, explicit Data API grant model,
