@@ -1,94 +1,52 @@
-# Financial Intelligence Platform
+# Personal Financial Intelligence Platform
 
-A platform for analyzing financial data and building intelligence-driven trading and reporting tools.
+A private, single-user application for consolidating personal and business finances into a normalized, auditable financial ledger.
 
-> NOTE: This is an initial README scaffold. Please update sections below with project-specific details.
+## Current status
 
-## Features
-- Data ingestion from common financial data sources (CSV, APIs)
-- Data cleaning and normalization
-- Exploratory data analysis and visualization
-- Model training and backtesting (placeholder)
-- Reporting and export of results
+Phase 0 is implemented: Next.js foundation, Supabase SSR connection layer, protected application shell, environment validation, automated checks, and project documentation. No financial schema or financial records are included yet.
 
-## Getting Started
-These instructions will help you get a copy of the project up and running on your local machine for development and testing purposes.
+## Stack
 
-### Prerequisites
-- Git
-- Python 3.9+ (or the language/runtime used in this repo)
-- (Optional) Node.js and npm/yarn if frontend components are present
+- Next.js 16.3 App Router, React 19, strict TypeScript
+- Tailwind CSS 4 and shadcn/ui conventions
+- Supabase Postgres and Auth
+- Zod, React Hook Form, TanStack Table, Recharts, and date-fns
+- GitHub Actions and Vercel
 
-### Clone the repository
+## Local setup
 
-```bash
-git clone https://github.com/samenglanderdpt/Financial-Intelligence-Platform.git
-cd Financial-Intelligence-Platform
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env.local`.
+3. Add the Supabase project URL and publishable key.
+4. Run `npm run dev`.
+
+Required environment variables:
+
+```text
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
-### Install dependencies
+Never add Supabase secret keys, Plaid secrets, or financial exports to Git.
 
-Add specific instructions here. Example (Python):
-
-```bash
-python -m venv venv
-source venv/bin/activate  # macOS/Linux
-venv\Scripts\activate     # Windows
-pip install -r requirements.txt
-```
-
-Or (Node.js):
+## Quality checks
 
 ```bash
-npm install
-# or
-yarn install
+npm run check
 ```
 
-## Usage
-Explain how to run the project. Example (Python):
+This runs linting, strict type checking, tests, and the production build.
 
-```bash
-python -m src.main
-```
+## Documentation
 
-Or start a frontend:
+- [PROJECT.md](PROJECT.md): scope and product rules
+- [ARCHITECTURE.md](ARCHITECTURE.md): system boundaries and code organization
+- [DATABASE.md](DATABASE.md): data-model principles and migration policy
+- [API.md](API.md): internal and external interface conventions
+- [ROADMAP.md](ROADMAP.md): phased delivery plan
+- [CHANGELOG.md](CHANGELOG.md): completed changes
 
-```bash
-npm start
-```
+## Security posture
 
-## Configuration
-Document any environment variables, API keys, or configuration files required by the project.
-
-## Tests
-Describe how to run the test suite.
-
-```bash
-pytest
-# or
-npm test
-```
-
-## Contributing
-Please read CONTRIBUTING.md (if present) for details on our code of conduct, and the process for submitting pull requests.
-
-General guidelines:
-- Fork the repository
-- Create a feature branch
-- Run tests and linters
-- Open a pull request with a clear description
-
-## Roadmap
-Outline planned features and improvements here.
-
-## License
-This repository does not yet specify a license. If you want to use a permissive open-source license, consider adding an MIT or Apache-2.0 LICENSE file.
-
-## Authors / Contact
-samenglanderdpt — https://github.com/samenglanderdpt
-
-
----
-
-If you'd like, I can update this README with more specific sections (installation steps, usage examples, badges, license text) — tell me what to include and which branch/commit message to use.
+The browser receives only the Supabase project URL and publishable key. Access control must be enforced by authenticated server checks and Row Level Security. Service-role, secret, and financial-provider tokens remain server-only. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DATABASE.md](DATABASE.md).
