@@ -51,3 +51,5 @@ This runs linting, strict type checking, tests, and the production build.
 ## Security posture
 
 The browser receives only the Supabase project URL and publishable key. Access control must be enforced by authenticated server checks and Row Level Security. Service-role, secret, and financial-provider tokens remain server-only. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DATABASE.md](DATABASE.md).
+
+Password recovery uses the stable production callback at `https://financial-intelligence-platform-nu.vercel.app/auth/callback`. Supabase Auth must use that domain as its Site URL and include the callback URL in its redirect allowlist.
