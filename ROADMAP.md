@@ -11,6 +11,8 @@
 
 ## Phase 1A — Authentication and data model
 
+Status: core schema, RLS, audit logging, generated types, and database verification complete.
+
 Authentication policy, core migrations, RLS, audit logging, generated types, and category seeds. Requires separate approval.
 
 ## Phase 1B — Accounts and CSV imports

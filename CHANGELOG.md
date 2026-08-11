@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Phase 1A
+
+- Added the proposed core financial schema, ownership rules, explicit Data API grant model,
+  RLS policies, audit logging, generated TypeScript types, and migration verification.
+- Added composite ownership indexes identified by the Supabase performance advisor.
+- Applied both Phase 1A migrations to the connected Supabase project.
+
 ### Added
 
 - Next.js 16.3 application foundation with React 19, Tailwind CSS 4, and strict TypeScript.
