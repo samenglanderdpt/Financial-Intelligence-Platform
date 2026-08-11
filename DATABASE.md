@@ -105,6 +105,24 @@ Completed checks:
 8. Generated TypeScript types from the applied schema.
 9. Run repository quality checks before publishing every schema change.
 
+## Phase 1B transaction import contract
+
+`public.import_csv_transactions` accepts only authenticated requests, verifies that the target
+account is active and owned by `auth.uid()`, limits each batch to 10,000 rows, and writes the batch,
+source rows, normalized transactions, and row outcomes in one database transaction. A normalized
+fingerprint unique to the user, account, and provider is the deterministic duplicate boundary.
+
+`public.rollback_csv_import` accepts only an authenticated owner of a completed CSV batch. It removes
+transaction overrides and transactions created by that batch, removes its source rows, and retains the
+batch with `rolled_back` status, timestamp, and reason. Other transactions are not affected.
+
+Both functions intentionally use `SECURITY DEFINER` because the immutable ledger tables do not expose
+update/delete grants to authenticated clients. Their API surface is restricted by exact-signature
+grants; anonymous and public execution are revoked; `search_path` is empty; each function checks
+`auth.uid()` and row ownership before mutation. Supabase's generic
+[`authenticated_security_definer_function_executable` warning](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable)
+is reviewed and expected for these two RPC endpoints.
+
 ## Required conventions
 
 - Every user-owned financial row contains `user_id`.

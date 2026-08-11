@@ -17,7 +17,11 @@ Authentication policy, core migrations, RLS, audit logging, generated types, and
 
 ## Phase 1B — Accounts and CSV imports
 
-Manual accounts, mapping, validation, duplicate detection, import batches, error reporting, and rollback.
+Status: implemented and applied for manual institutions/accounts and transaction CSV files.
+
+Includes mapping, validation, sign normalization, deterministic duplicate detection, atomic import,
+row-level outcomes, import history, and rollback. Holdings, investment transactions, assets, and
+liabilities remain deferred because their domain schemas are not yet approved.
 
 ## Phase 1C — Usable dashboard
 

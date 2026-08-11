@@ -2,7 +2,16 @@
 
 ## Current surface
 
-Phase 0 exposes no public financial API. Authentication uses Supabase clients and internal Next.js Server Actions.
+No public external API is exposed. Authentication uses Supabase clients and internal Next.js Server Actions.
+
+### Database RPCs
+
+| Function | Caller | Purpose |
+| --- | --- | --- |
+| `import_csv_transactions` | Authenticated user | Atomically records an owned account's validated CSV batch and normalized transactions. |
+| `rollback_csv_import` | Authenticated user | Atomically reverses one owned completed CSV import while retaining the batch audit boundary. |
+
+Both functions re-check identity and ownership in Postgres. They are not anonymous endpoints.
 
 ## Conventions
 

@@ -20,4 +20,5 @@ Chase personal and business banking/cards, Fidelity brokerage and retirement, Ci
 
 ## Release boundary
 
-Phase 0 contains infrastructure only. The first usable release will add authentication policy, accounts, CSV imports, transactions, scope classification, deterministic summaries, and a dashboard.
+Phase 0 and Phase 1A are complete. Phase 1B adds manual accounts, transaction CSV imports,
+normalized transaction views, and initial deterministic balance summaries.

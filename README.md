@@ -4,7 +4,8 @@ A private, single-user application for consolidating personal and business finan
 
 ## Current status
 
-Phase 0 is implemented: Next.js foundation, Supabase SSR connection layer, protected application shell, environment validation, automated checks, and project documentation. No financial schema or financial records are included yet.
+The secure foundation, core financial schema, manual account management, and reversible transaction
+CSV imports are implemented. No sample or fabricated financial records are included.
 
 ## Stack
 
